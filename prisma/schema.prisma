@@ -1,0 +1,25 @@
+datasource db {
+    provider = "postgresql"
+}
+
+generator client {
+    provider = "prisma-client-js"
+}
+
+model User {
+    id   Int    @id @default(autoincrement())
+    name String
+}
+
+model Pessoa {
+    id   Int    @id @default(autoincrement())
+    name String
+    casa Casa?
+}
+
+model Casa {
+    id       Int    @id @default(autoincrement())
+    endereco String
+    pessoaId Int    @unique
+    pessoa   Pessoa @relation(fields: [pessoaId], references: [id])
+}
